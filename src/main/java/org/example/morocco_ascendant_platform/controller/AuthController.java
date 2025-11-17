@@ -65,7 +65,7 @@ public class AuthController {
 
         String jwt = tokenProvider.generateToken(authentication);
         logger.info("User logged in successfully: {}", loginRequest.getEmail());
-        return ResponseEntity.ok(new JwtAuthenticationResponse(jwt));
+        return ResponseEntity.ok(new JwtAuthenticationResponse(jwt, "Bearer"));
     }
 
     @PostMapping("/register")
